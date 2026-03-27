@@ -1,4 +1,5 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { LogicalPosition } from "@tauri-apps/api/dpi";
 
 // ── State ──
 const STORAGE_KEY = "klok-settings";
@@ -38,6 +39,7 @@ document.getElementById("settings-close-btn").addEventListener("click", () => {
 });
 
 document.getElementById("close-btn").addEventListener("click", async () => {
+  await saveWindowPosition();
   await appWindow.hide();
 });
 
@@ -162,8 +164,40 @@ function saveSettings() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
 }
 
+// ── Window position persistence ──
+const POS_KEY = "klok-window-pos";
+
+async function saveWindowPosition() {
+  try {
+    const pos = await appWindow.outerPosition();
+    const size = await appWindow.outerSize();
+    localStorage.setItem(POS_KEY, JSON.stringify({
+      x: pos.x, y: pos.y,
+      width: size.width, height: size.height,
+    }));
+  } catch {
+    // ignore
+  }
+}
+
+async function restoreWindowPosition() {
+  try {
+    const stored = localStorage.getItem(POS_KEY);
+    if (stored) {
+      const { x, y } = JSON.parse(stored);
+      await appWindow.setPosition(new LogicalPosition(x, y));
+    }
+  } catch {
+    // ignore
+  }
+}
+
+// Periodically save position so it persists even on unexpected close
+setInterval(saveWindowPosition, 5000);
+
 // ── Init ──
 async function init() {
+  await restoreWindowPosition();
   applySettings();
   await appWindow.setAlwaysOnTop(settings.alwaysOnTop);
 
