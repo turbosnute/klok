@@ -1,0 +1,25 @@
+{
+  "name": "klok",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.1.2",
+    "@fontsource/b612-mono": "^5.2.7",
+    "@fontsource/major-mono-display": "^5.1.1",
+    "@fontsource/orbitron": "^5.1.1",
+    "@fontsource/share-tech-mono": "^5.1.1",
+    "@tauri-apps/api": "^2.3.0",
+    "@tauri-apps/plugin-shell": "^2.3.5"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.3.0",
+    "sharp": "^0.34.5",
+    "vite": "^6.0.0"
+  }
+}

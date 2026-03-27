@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Klok</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="clock-container" data-tauri-drag-region>
+        <div id="time" data-tauri-drag-region>00:00:00</div>
+        <div id="date" data-tauri-drag-region>Loading...</div>
+        <div id="ampm" class="hidden" data-tauri-drag-region></div>
+      </div>
+
+      <div id="controls">
+        <button id="settings-btn" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+        <button id="minimize-btn" title="Minimize">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <button id="close-btn" title="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="settings-panel" class="hidden">
+        <div id="settings-header">
+          <h3>Settings</h3>
+          <button id="settings-close-btn" title="Close settings">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="setting-group">
+          <label for="font-select">Font</label>
+          <select id="font-select">
+            <option value="'Orbitron', sans-serif">Orbitron</option>
+            <option value="'Share Tech Mono', monospace">Share Tech Mono</option>
+            <option value="'JetBrains Mono Variable', monospace">JetBrains Mono</option>
+            <option value="'Major Mono Display', monospace">Major Mono Display</option>
+            <option value="'B612 Mono', monospace">B612 Mono</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label for="color-picker">Color</label>
+          <input type="color" id="color-picker" value="#00ffa2" />
+        </div>
+
+        <div class="setting-group row">
+          <label for="format-toggle">24-hour format</label>
+          <label class="toggle">
+            <input type="checkbox" id="format-toggle" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-group row">
+          <label for="seconds-toggle">Show seconds</label>
+          <label class="toggle">
+            <input type="checkbox" id="seconds-toggle" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-group row">
+          <label for="date-toggle">Show date</label>
+          <label class="toggle">
+            <input type="checkbox" id="date-toggle" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-group row">
+          <label for="ontop-toggle">Always on top</label>
+          <label class="toggle">
+            <input type="checkbox" id="ontop-toggle" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-group row">
+          <label for="theme-toggle">Light mode</label>
+          <label class="toggle">
+            <input type="checkbox" id="theme-toggle" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
